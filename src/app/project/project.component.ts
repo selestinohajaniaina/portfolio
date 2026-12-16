@@ -13,18 +13,27 @@ export class ProjectComponent {
   public name: string = 'Selestino Hajaniaina';
   public projects: {title: string, content: string, stack: string, img: string | null, date: string, link: string | null, code: string | null}[] = [
     {
-      title: 'iPass',
+      title: 'DTI',
+      content: 'AI that transform an unwanted object to a creative way.',
+      stack: 'Angular, Tailwindcss, Node.js, Postrgres, Muse Spark & Muse Image (Meta AI)',
+      img: 'dti.png',
+      date: 'Oct 2026',
+      link: 'https://cerebralvalley.ai/e/meta-ai-developer-hackathon/hackathon/gallery/739',
+      code: 'https://github.com/selestinohajaniaina/DTI'
+    },
+    {
+      title: 'IPASS',
       content: 'Check-in at the American Corner Mahajanga (in collaboration with the STEM Club).',
-      stack: 'Angular, Tailwindcss, Node.js',
+      stack: 'Docker, Angular, Tailwindcss, Node.js, Typescript, Drizzle, Zod, Express, Postgres',
       img: 'acm.png',
       date: 'Nov 2025',
-      link: 'https://acm-backoffice.lazygeko.app/',
+      link: 'https://ipass-staging.srv2134605.hstgr.cloud/',
       code: null
     },
     {
       title: 'BOB :)',
       content: 'Bob is an AI-based UML generator.',
-      stack: 'Angular, Tailwindcss',
+      stack: 'Angular, Tailwindcss, PlantUML, Node.js, Express, Sequelize, Postgres, Gemini LLM',
       img: 'bob.png',
       date: 'Oct 2025',
       link: 'https://bob-mg.vercel.app',
@@ -79,7 +88,7 @@ export class ProjectComponent {
       title: 'Bus Nakay',
       content: 'Mobile application for Bus Traffic in Mahajanga.',
       stack: 'Angular, Ionic',
-      img: 'bus.jpg',
+      img: 'bus.png',
       date: 'Jan 2024',
       link: 'https://web.facebook.com/selestino.hajaniain/posts/232517403228049',
       code: 'https://github.com/selestinohajaniaina/bus-mj'
