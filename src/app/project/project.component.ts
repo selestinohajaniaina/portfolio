@@ -11,6 +11,8 @@ import { Component } from '@angular/core';
 export class ProjectComponent {
   public pdp: string = 'pdp.jpg';
   public name: string = 'Selestino Hajaniaina';
+  public viewGalery: boolean = true;
+  public projectChoosen!: {title: string, content: string, stack: string, img: string | null, date: string, link: string | null, code: string | null};
   public projects: {title: string, content: string, stack: string, img: string | null, date: string, link: string | null, code: string | null}[] = [
     {
       title: 'DTI',
@@ -174,6 +176,11 @@ export class ProjectComponent {
     //   link: null,
     //   code: 'https://github.com/selestinohajaniaina/ToDoList'
     // },
-  ]
+  ];
+
+  choose(project: {title: string, content: string, stack: string, img: string | null, date: string, link: string | null, code: string | null}) {
+    this.projectChoosen = project;
+    this.viewGalery = true;
+  }
 
 }
