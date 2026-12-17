@@ -25,9 +25,52 @@
         </div>
 
         <!-- content image -->
-        <div *ngIf="item.img" class="w-full max-h-[400px] overflow-hidden cursor-pointer">
-            <img src="assets/project/{{ item.img }}" [alt]="item.img" class="object-cover w-full hover:scale-105 transition-all duration-300 ease-in" (click)="choose(item)">
-        </div>
+        <ng-container *ngIf="getImages(item) as imgs">
+            <div *ngIf="imgs.length" class="w-full max-h-[400px] overflow-hidden cursor-pointer">
+
+                <!-- 1 image : plein cadre -->
+                <div *ngIf="imgs.length === 1" class="w-full h-full overflow-hidden">
+                    <img src="assets/project/{{ imgs[0] }}" [alt]="imgs[0]"
+                        class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                        (click)="choose(item)">
+                </div>
+
+                <!-- 2 images : collage deux colonnes -->
+                <div *ngIf="imgs.length === 2" class="grid grid-cols-2 gap-0.5 w-full h-full">
+                    <div *ngFor="let img of imgs; let i = index" class="overflow-hidden">
+                        <img src="assets/project/{{ img }}" [alt]="img"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                            (click)="choose(item)">
+                    </div>
+                </div>
+
+                <!-- 3 images ou plus : une grande à gauche, deux à droite -->
+                <div *ngIf="imgs.length >= 3" class="grid grid-cols-2 grid-rows-2 gap-0.5 w-full h-full">
+                    <!-- grande image -->
+                    <div class="row-span-2 overflow-hidden">
+                        <img src="assets/project/{{ imgs[0] }}" [alt]="imgs[0]"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                            (click)="choose(item)">
+                    </div>
+                    <!-- 2e image -->
+                    <div class="overflow-hidden">
+                        <img src="assets/project/{{ imgs[1] }}" [alt]="imgs[1]"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                            (click)="choose(item)">
+                    </div>
+                    <!-- 3e image + compteur -->
+                    <div class="relative overflow-hidden" (click)="choose(item)">
+                        <img src="assets/project/{{ imgs[2] }}" [alt]="imgs[2]"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in">
+                        <div *ngIf="imgs.length > 3"
+                            class="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-3xl font-semibold">
+                        +{{ imgs.length - 3 }}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </ng-container>
 
         <!-- link -->
          <div class="border-t border-gray-100/20 flex justify-around gap-2">
@@ -51,7 +94,28 @@
             <path d="M15.543 3.043a1 1 0 1 1 1.414 1.414L11.414 10l5.543 5.542a1 1 0 0 1-1.414 1.415L10 11.414l-5.543 5.543a1 1 0 0 1-1.414-1.415L8.586 10 3.043 4.457a1 1 0 1 1 1.414-1.414L10 8.586l5.543-5.543z"></path>
         </svg>
     </p>
+
     <div class="bg-white/5 w-full h-full lg:w-4/5 lg:h-5/6 flex justify-center">
-        <img src="assets/project/{{ projectChoosen.img }}" [alt]="projectChoosen.img" class="object-cover h-full">
+        <img src="assets/project/{{ projectChoosen.img[galleryIndex] }}" [alt]="projectChoosen.img[galleryIndex]" class="object-contain">
     </div>
+
+    <ng-container *ngIf="getImages(projectChoosen).length > 1">
+        <!-- précédent -->
+        <button (click)="prev()"
+                [disabled]="galleryIndex==0"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center">
+            ‹
+        </button>
+        <!-- suivant -->
+        <button (click)="next()"
+                [disabled]="galleryIndex==getImages(projectChoosen).length-1"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center">
+            ›
+        </button>
+        <!-- compteur -->
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 text-white text-sm">
+            {{ galleryIndex + 1 }} / {{ getImages(projectChoosen).length }}
+        </span>
+    </ng-container>
+    
 </div>
