@@ -103,14 +103,14 @@
         <!-- précédent -->
         <button (click)="prev()"
                 [disabled]="galleryIndex==0"
-                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center">
-            ‹
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center cursor-pointer">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" class="x14rh7hd x1lliihq x1tzjh5l x1k90msu x2h7rmj x1qfuztq" style="--x-color: var(--primary-button-icon-on-media);"><path d="M15.884 3.116a1.25 1.25 0 0 0-1.768 0c-.887.887-1.777 1.774-2.668 2.662-1.429 1.425-2.86 2.852-4.283 4.282a2.747 2.747 0 0 0 .005 3.88l4.266 4.265 2.68 2.679a1.25 1.25 0 0 0 1.768-1.768L13.2 16.435l-4.263-4.263a.247.247 0 0 1 0-.349c1.42-1.427 2.844-2.847 4.27-4.268.89-.889 1.783-1.778 2.676-2.671a1.25 1.25 0 0 0 0-1.768z"></path></svg>
         </button>
         <!-- suivant -->
         <button (click)="next()"
                 [disabled]="galleryIndex==getImages(projectChoosen).length-1"
-                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center">
-            ›
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center cursor-pointer">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" class="x14rh7hd x1lliihq x1tzjh5l x1k90msu x2h7rmj x1qfuztq" style="--x-color: var(--primary-button-icon-on-media);"><path d="M8.116 3.116a1.25 1.25 0 0 1 1.768 0c.887.887 1.777 1.774 2.668 2.662 1.429 1.425 2.86 2.852 4.283 4.282a2.747 2.747 0 0 1-.005 3.88 8169.154 8169.154 0 0 1-6.946 6.944 1.25 1.25 0 0 1-1.768-1.768l2.683-2.681 4.263-4.263a.247.247 0 0 0 0-.349c-1.42-1.427-2.844-2.847-4.27-4.268a2473.35 2473.35 0 0 1-2.676-2.671 1.25 1.25 0 0 1 0-1.768z"></path></svg>
         </button>
         <!-- compteur -->
         <span class="absolute bottom-3 left-1/2 -translate-x-1/2 text-white text-sm">
