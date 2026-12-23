@@ -21,13 +21,56 @@
         <div>
             <h2 class="font-semibold">{{ item.title }}</h2>
             <p>{{ item.content }}</p>
-            <p class="opacity-50">({{ item.stack }})</p>
+            <p class="opacity-50">{{ item.stack }}</p>
         </div>
 
         <!-- content image -->
-        <div *ngIf="item.img" class="w-full max-h-[400px] overflow-hidden">
-            <img src="assets/project/{{ item.img }}" [alt]="item.img" class="object-cover w-full">
-        </div>
+        <ng-container *ngIf="getImages(item) as imgs">
+            <div *ngIf="imgs.length" class="w-full max-h-[400px] overflow-hidden cursor-pointer">
+
+                <!-- 1 image : plein cadre -->
+                <div *ngIf="imgs.length === 1" class="w-full h-full overflow-hidden">
+                    <img src="assets/project/{{ imgs[0] }}" [alt]="imgs[0]"
+                        class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                        (click)="choose(item)">
+                </div>
+
+                <!-- 2 images : collage deux colonnes -->
+                <div *ngIf="imgs.length === 2" class="grid grid-cols-2 gap-0.5 w-full h-full">
+                    <div *ngFor="let img of imgs; let i = index" class="overflow-hidden">
+                        <img src="assets/project/{{ img }}" [alt]="img"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                            (click)="choose(item)">
+                    </div>
+                </div>
+
+                <!-- 3 images ou plus : une grande à gauche, deux à droite -->
+                <div *ngIf="imgs.length >= 3" class="grid grid-cols-2 grid-rows-2 gap-0.5 w-full h-full">
+                    <!-- grande image -->
+                    <div class="row-span-2 overflow-hidden">
+                        <img src="assets/project/{{ imgs[0] }}" [alt]="imgs[0]"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                            (click)="choose(item)">
+                    </div>
+                    <!-- 2e image -->
+                    <div class="overflow-hidden">
+                        <img src="assets/project/{{ imgs[1] }}" [alt]="imgs[1]"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in"
+                            (click)="choose(item)">
+                    </div>
+                    <!-- 3e image + compteur -->
+                    <div class="relative overflow-hidden" (click)="choose(item)">
+                        <img src="assets/project/{{ imgs[2] }}" [alt]="imgs[2]"
+                            class="object-cover w-full h-full hover:scale-105 transition-all duration-300 ease-in">
+                        <div *ngIf="imgs.length > 3"
+                            class="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-3xl font-semibold">
+                        +{{ imgs.length - 3 }}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </ng-container>
 
         <!-- link -->
          <div class="border-t border-gray-100/20 flex justify-around gap-2">
@@ -43,4 +86,36 @@
          </div>
     </div>
 
+</div>
+
+<div *ngIf="viewGalery && projectChoosen" class="fixed top-0 w-full h-full bg-gray-900/80 left-0 flex items-center justify-center z-10">
+    <p class="absolute top-4 left-4 w-10 h-10 bg-white/10 flex items-center justify-center lg:text-2xl rounded-full cursor-pointer hover:bg-white/20" (click)="viewGalery=false">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true" class="x14rh7hd x1lliihq x1tzjh5l x1k90msu x2h7rmj x1qfuztq" style="--x-color: var(--secondary-button-icon-on-media);">
+            <path d="M15.543 3.043a1 1 0 1 1 1.414 1.414L11.414 10l5.543 5.542a1 1 0 0 1-1.414 1.415L10 11.414l-5.543 5.543a1 1 0 0 1-1.414-1.415L8.586 10 3.043 4.457a1 1 0 1 1 1.414-1.414L10 8.586l5.543-5.543z"></path>
+        </svg>
+    </p>
+
+    <div class="bg-white/5 w-full h-full lg:w-4/5 lg:h-5/6 flex justify-center">
+        <img src="assets/project/{{ projectChoosen.img[galleryIndex] }}" [alt]="projectChoosen.img[galleryIndex]" class="object-contain">
+    </div>
+
+    <ng-container *ngIf="getImages(projectChoosen).length > 1">
+        <!-- précédent -->
+        <button (click)="prev()"
+                [disabled]="galleryIndex==0"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center cursor-pointer">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" class="x14rh7hd x1lliihq x1tzjh5l x1k90msu x2h7rmj x1qfuztq" style="--x-color: var(--primary-button-icon-on-media);"><path d="M15.884 3.116a1.25 1.25 0 0 0-1.768 0c-.887.887-1.777 1.774-2.668 2.662-1.429 1.425-2.86 2.852-4.283 4.282a2.747 2.747 0 0 0 .005 3.88l4.266 4.265 2.68 2.679a1.25 1.25 0 0 0 1.768-1.768L13.2 16.435l-4.263-4.263a.247.247 0 0 1 0-.349c1.42-1.427 2.844-2.847 4.27-4.268.89-.889 1.783-1.778 2.676-2.671a1.25 1.25 0 0 0 0-1.768z"></path></svg>
+        </button>
+        <!-- suivant -->
+        <button (click)="next()"
+                [disabled]="galleryIndex==getImages(projectChoosen).length-1"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-gray-500/50 hover:bg-gray-500/60 text-white text-2xl flex items-center justify-center cursor-pointer">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" class="x14rh7hd x1lliihq x1tzjh5l x1k90msu x2h7rmj x1qfuztq" style="--x-color: var(--primary-button-icon-on-media);"><path d="M8.116 3.116a1.25 1.25 0 0 1 1.768 0c.887.887 1.777 1.774 2.668 2.662 1.429 1.425 2.86 2.852 4.283 4.282a2.747 2.747 0 0 1-.005 3.88 8169.154 8169.154 0 0 1-6.946 6.944 1.25 1.25 0 0 1-1.768-1.768l2.683-2.681 4.263-4.263a.247.247 0 0 0 0-.349c-1.42-1.427-2.844-2.847-4.27-4.268a2473.35 2473.35 0 0 1-2.676-2.671 1.25 1.25 0 0 1 0-1.768z"></path></svg>
+        </button>
+        <!-- compteur -->
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 text-white text-sm">
+            {{ galleryIndex + 1 }} / {{ getImages(projectChoosen).length }}
+        </span>
+    </ng-container>
+    
 </div>
