@@ -46,7 +46,7 @@ export class ProjectComponent {
       title: 'KNTN',
       content: 'Software for tracking transportation expenses.',
       stack: 'Angular, Ionic, Tailwindcss, MySql, Express, Sequelize, Node.js',
-      img: ['kntn.png'],
+      img: ['kntn.png', 'kntn-1.png', 'kntn-2.png', 'kntn-3.png'],
       date: 'Oct 2025',
       link: 'https://transport-kintana.netlify.app/',
       code: null
@@ -91,7 +91,7 @@ export class ProjectComponent {
       title: 'Bus Nakay',
       content: 'Mobile application for Bus Traffic in Mahajanga.',
       stack: 'Angular, Ionic',
-      img: ['bus.png'],
+      img: ['bus.jpeg', 'bus-1.jpeg', 'bus-2.jpeg'],
       date: 'Jan 2024',
       link: 'https://web.facebook.com/selestino.hajaniain/posts/232517403228049',
       code: 'https://github.com/selestinohajaniaina/bus-mj'
@@ -183,6 +183,7 @@ export class ProjectComponent {
     this.projectChoosen = project;
     this.viewGalery = true;
     this.galleryIndex = 0;
+    this.controls();
   }
 
   getImages(item: { img: string[] | null }): string[] {
@@ -195,6 +196,16 @@ export class ProjectComponent {
 
   next() {
     this.galleryIndex++;
+  }
+
+  controls() {
+    document.addEventListener('keyup', (e) => {
+      if (this.viewGalery == false) return;
+      
+      if (e.key == 'ArrowLeft' && this.galleryIndex > 0) this.prev();
+      if (e.key == 'ArrowRight' && this.galleryIndex < this.getImages(this.projectChoosen).length-1 ) this.next();
+      
+    })
   }
 
 }
